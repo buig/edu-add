@@ -238,4 +238,4 @@ Pese a no tener nada construido ni implementado, en la ejecución de la imagen s
 
 ---
 
-➡️ **Práctica de esta unidad:** [Práctica 6](../practicas/practica-up4-1.md)
+➡️ **Prácticas de esta unidad:** [Práctica 6](../practicas/practica-up4-1.md) · [Práctica 6 Ampliación](../practicas/practica-up4-1-ampliacion.md)
