@@ -1,4 +1,4 @@
-# UP6: Guía práctica — Creación del proyecto con IntelliJ IDEA
+# UP7: Guía práctica — Creación del proyecto con IntelliJ IDEA
 
 En esta sección vamos a crear, paso a paso, el proyecto completo de la API REST `Autor`/`Libro` con **IntelliJ IDEA**, el mismo IDE que ya usamos en la UP3, UP4 y UP5.
 

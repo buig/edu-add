@@ -1,4 +1,4 @@
-# UP6: Creación de una API REST con Spring Boot
+# UP7: Creación de una API REST con Spring Boot
 
 ## 1. Punto de partida
 

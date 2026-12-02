@@ -98,7 +98,11 @@ SGBD con Docker, el desfase objeto-relacional y JDBC, y mapeo de entidades con *
 
 Relaciones entre entidades con Hibernate/JPA: relaciones 1 a 1, 1 a N, N a M y N a M con atributos, carga de datos (*lazy* / *eager*) y propagación en cascada.
 
-### 🔹 UP6 · Creación de una API REST con Spring Boot
+### 🔹 UP6 · Operaciones CRUD con EntityManager y JPQL
+
+Acceso directo a los datos a través del `EntityManager`: repaso de las operaciones de alta, modificación y baja, y consultas con **JPQL** (`find`, `findAll`, filtros con parámetros) relacionando objetos entre sí a partir del modelo de entidades de la UP5.
+
+### 🔹 UP7 · Creación de una API REST con Spring Boot
 
 Diseño y construcción de una API REST completa: arquitectura en capas (Controller / Service / Repository), Spring Data JPA, DTOs, validación de datos, manejo global de errores y exposición de relaciones, con una guía práctica paso a paso usando **IntelliJ IDEA**.
 

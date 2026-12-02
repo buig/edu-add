@@ -114,9 +114,14 @@ nav:
       - Bloque 4. Relaciones N a M con atributos: up5/bloque-4.md
       - Práctica 7: practicas/practica-up5-1.md
 
-  - UP6 · Creación de una API REST con Spring Boot:
-      - Teoría: up6/section-1.md
-      - Guía práctica (IntelliJ): up6/section-2.md
+  - UP6 · Operaciones CRUD con EntityManager y JPQL:
+      - Bloque 1. EntityManager, repositorio y operaciones CRUD: up6/bloque-1.md
+      - Bloque 2. Consultas con JPQL y relaciones entre objetos: up6/bloque-2.md
+      - Práctica 8: practicas/practica-up6-1.md
+
+  - UP7 · Creación de una API REST con Spring Boot:
+      - Teoría: up7/section-1.md
+      - Guía práctica (IntelliJ): up7/section-2.md
 
 extra:
   generator: false
