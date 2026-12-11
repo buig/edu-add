@@ -187,7 +187,76 @@ public List<Alumno> buscarPorApellidoCriteria(String prefijo) {
 
 Es bastante más verbosa que su equivalente en JPQL, así que en esta unidad nos quedamos con JPQL como herramienta principal; ten la Criteria API en el radar para cuando necesites construir consultas dinámicamente (por ejemplo, un formulario de búsqueda con muchos filtros opcionales, donde no sabes de antemano qué condiciones se van a combinar).
 
-## 8. Ejercicios propuestos
+## 8. Repaso: relaciones N a M, con y sin atributos de relación
+
+Ya viste en la UP5 las dos formas de modelar una relación muchos a muchos con JPA. Antes de enfrentarte a la Práctica 9 (y recordando la Práctica 8), conviene tener clara la diferencia:
+
+| | Sin atributos de relación | Con atributos de relación |
+|---|---|---|
+| ¿La tabla intermedia tiene columnas propias, además de las dos FK? | No | Sí |
+| ¿Necesita su propia clase `@Entity`? | No | Sí |
+| ¿Cómo se anota? | `@ManyToMany` + `@JoinTable` en una de las dos entidades | `@Embeddable` para la clave compuesta + `@EmbeddedId` + `@MapsId` en la entidad intermedia |
+| Ejemplo visto | `Profesor` – `Modulo` (UP5, Bloque 3) | `Alumno` – `Curso` vía `Inscripcion` (UP5, Bloque 4) |
+
+### 8.1. Sin atributos de relación
+
+Recordando el ejemplo de la UP5 (Bloque 3): la tabla intermedia solo guarda las dos claves ajenas, así que no necesita ser una entidad — se mapea como una colección en cada lado de la relación, con `@JoinTable` en la clase propietaria y `mappedBy` en la otra:
+
+```java
+// Clase propietaria
+@ManyToMany
+@JoinTable(
+    name = "docencia",
+    joinColumns = @JoinColumn(name = "idDocProfesor"),
+    inverseJoinColumns = @JoinColumn(name = "idDocModulo"))
+private Set<Modulo> losModulos = new HashSet<>();
+
+// Clase no propietaria
+@ManyToMany(mappedBy = "losModulos")
+private Set<Profesor> losProfesores = new HashSet<>();
+```
+
+En la Práctica 8 ya usaste este patrón para `character_affiliations` y `character_films`: ninguna de las dos tiene columnas propias más allá de las dos FK, así que se mapean igual.
+
+### 8.2. Con atributos de relación
+
+Cuando la tabla intermedia **sí tiene columnas propias** (como `fecha` y `apto` en `Inscripcion`, o `piso_recogido` y `orden` en `objeto_recogido`), esas columnas no caben en un simple `@JoinTable` — necesitas una clase `@Entity` para la tabla intermedia, con una **clave primaria compuesta**:
+
+```java
+@Embeddable
+public class ClaveCompuestaInscripcion {
+    private Long idCurso;
+    private Long idAlumno;
+}
+
+@Entity
+@Table(name = "inscripcion")
+public class Inscripcion {
+
+    @EmbeddedId
+    private ClaveCompuestaInscripcion idInscripcion = new ClaveCompuestaInscripcion();
+
+    @ManyToOne
+    @MapsId("idCurso")
+    @JoinColumn(name = "idCurso")
+    private Curso curso;
+
+    @ManyToOne
+    @MapsId("idAlumno")
+    @JoinColumn(name = "idAlumno")
+    private Alumno alumno;
+
+    @Column
+    private boolean apto;
+}
+```
+
+Es exactamente el patrón que necesitas para `objeto_recogido` en la Práctica 9 (con los nombres concretos de esa práctica ya detallados allí).
+
+!!! tip "La pregunta que decide cuál usar"
+    Antes de modelar cualquier relación N:M, mira la tabla intermedia del esquema: **¿tiene alguna columna que no sea una de las dos claves ajenas?** Si la respuesta es sí, necesitas la versión con `@Embeddable`/`@EmbeddedId`. Si es no, un simple `@ManyToMany` + `@JoinTable` es más que suficiente — crear una entidad de más solo añade complejidad innecesaria.
+
+## 9. Ejercicios propuestos
 
 1. Añade a `CursoRepositorio` un método `buscarPorNombreParcial(String texto)` usando `LIKE`, que devuelva todos los cursos cuyo nombre contenga el texto recibido (no solo que empiece por él).
 2. Añade a `InscripcionRepositorio` un método `buscarPorCursoYNotaMinima(String nombreCurso, double notaMinima)` que combine un filtro por relación (`i.curso.nombre`) con un filtro numérico (`i.calificacion >=`).
@@ -197,4 +266,4 @@ Es bastante más verbosa que su equivalente en JPQL, así que en esta unidad nos
 
 ---
 
-➡️ **Práctica de esta unidad:** [Práctica 8](../practicas/practica-up6-1.md)
+➡️ **Prácticas de esta unidad:** [Práctica 8](../practicas/practica-up6-1.md) · [Práctica 9](../practicas/practica-up6-2.md)

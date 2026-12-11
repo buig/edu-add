@@ -18,7 +18,7 @@
         <link rel="prev" href="../../up6/bloque-2/">
       
       
-        <link rel="next" href="../../up7/section-1/">
+        <link rel="next" href="../practica-up6-2/">
       
       
         
@@ -1370,6 +1370,8 @@
       
         
       
+        
+      
     
     
     
@@ -1596,6 +1598,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practica-up6-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1850,8 +1880,22 @@
 </li>
 <li>
 <p>Renombra el fichero descargado a <code>import.sql</code> y colócalo en <code>src/main/resources/</code>. Con <code>ddl-auto=create</code>, Hibernate lo detecta automáticamente y lo ejecuta justo después de crear las tablas: así, al arrancar la aplicación, tendrás tanto el esquema como los datos de ejemplo cargados, sin ejecutar nada a mano (igual que hicimos en la Práctica 6).</p>
+<div class="admonition warning">
+<p class="admonition-title">Necesario para que Hibernate lea <code>import.sql</code> correctamente</p>
+<p>El <code>import.sql</code> que descargas tiene <code>INSERT</code> repartidos en <strong>varias líneas</strong> (por legibilidad). Por defecto, Hibernate asume que cada sentencia del fichero ocupa <strong>una sola línea</strong>, así que con un <code>INSERT</code> multilínea fallará al importarlo (o lo cortará a mitad). Para que lo lea bien, añade esta línea a tu <code>application.properties</code>:</p>
+<div class="language-properties highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">spring.jpa.properties.hibernate.hbm2ddl.import_files_sql_extractor</span><span class="o">=</span><span class="s">org.hibernate.tool.schema.internal.script.MultiLineSqlScriptExtractor</span>
+</span></code></pre></div>
+<p>Por partes, qué hace cada trozo:</p>
+<ul>
+<li><strong><code>spring.jpa.properties.*</code></strong>: es el prefijo que usa Spring Boot para "reenviar" la propiedad tal cual a la configuración nativa de Hibernate, sin pasar por ninguna propiedad propia de Spring Boot — todo lo que pongas después de ese prefijo es una clave de Hibernate, no de Spring.</li>
+<li><strong><code>hibernate.hbm2ddl.import_files_sql_extractor</code></strong>: es la propiedad concreta de Hibernate que decide <strong>cómo se trocean en sentencias</strong> los ficheros que importa tras generar el esquema (el subsistema <code>hbm2ddl</code> es el que crea las tablas a partir de tus entidades y el que, justo después, ejecuta <code>import.sql</code>).</li>
+<li><strong><code>MultiLineSqlScriptExtractor</code></strong>: es la clase que hace ese troceado. Por defecto Hibernate usa <code>SingleLineSqlScriptExtractor</code>, que corta cada sentencia por salto de línea (de ahí el fallo con tus <code>INSERT</code> multilínea). <code>MultiLineSqlScriptExtractor</code> en cambio lee el fichero entero y corta cada sentencia por el <code>;</code> que la cierra, sin importar en cuántas líneas esté repartida.</li>
+</ul>
+</div>
 </li>
-<li>Crea el <strong>repositorio</strong> (o repositorios) necesarios, usando <code>EntityManager</code> y JPQL (tal como hemos visto en el Bloque 1 y el Bloque 2 de esta unidad), con un método por cada una de las siguientes consultas.</li>
+<li>
+<p>Crea el <strong>repositorio</strong> (o repositorios) necesarios, usando <code>EntityManager</code> y JPQL (tal como hemos visto en el Bloque 1 y el Bloque 2 de esta unidad), con un método por cada una de las siguientes consultas.</p>
+</li>
 <li>Comprueba el resultado de cada consulta mostrándolo por consola, en texto plano, desde un <code>CommandLineRunner</code>.</li>
 </ol>
 <h2 id="consultas-a-implementar">Consultas a implementar<a class="headerlink" href="#consultas-a-implementar" title="Permanent link">&para;</a></h2>
@@ -1933,13 +1977,13 @@
         
         
           
-          <a href="../../up7/section-1/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Teoría">
+          <a href="../practica-up6-2/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Práctica 9">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Siguiente
               </span>
               <div class="md-ellipsis">
-                Teoría
+                Práctica 9
               </div>
             </div>
             <div class="md-footer__button md-icon">

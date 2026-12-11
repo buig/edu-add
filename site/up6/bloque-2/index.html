@@ -1370,6 +1370,8 @@
       
         
       
+        
+      
     
     
     
@@ -1615,10 +1617,49 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-ejercicios-propuestos" class="md-nav__link">
+  <a href="#8-repaso-relaciones-n-a-m-con-y-sin-atributos-de-relacion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Ejercicios propuestos
+        8. Repaso: relaciones N a M, con y sin atributos de relación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Repaso: relaciones N a M, con y sin atributos de relación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-sin-atributos-de-relacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Sin atributos de relación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-con-atributos-de-relacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Con atributos de relación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ejercicios-propuestos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Ejercicios propuestos
       
     </span>
   </a>
@@ -1649,6 +1690,34 @@
     
   
     Práctica 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practicas/practica-up6-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica 9
   
 
     
@@ -1922,10 +1991,49 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-ejercicios-propuestos" class="md-nav__link">
+  <a href="#8-repaso-relaciones-n-a-m-con-y-sin-atributos-de-relacion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. Ejercicios propuestos
+        8. Repaso: relaciones N a M, con y sin atributos de relación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Repaso: relaciones N a M, con y sin atributos de relación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-sin-atributos-de-relacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Sin atributos de relación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-con-atributos-de-relacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Con atributos de relación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ejercicios-propuestos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Ejercicios propuestos
       
     </span>
   </a>
@@ -2122,7 +2230,89 @@
 </span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Es bastante más verbosa que su equivalente en JPQL, así que en esta unidad nos quedamos con JPQL como herramienta principal; ten la Criteria API en el radar para cuando necesites construir consultas dinámicamente (por ejemplo, un formulario de búsqueda con muchos filtros opcionales, donde no sabes de antemano qué condiciones se van a combinar).</p>
-<h2 id="8-ejercicios-propuestos">8. Ejercicios propuestos<a class="headerlink" href="#8-ejercicios-propuestos" title="Permanent link">&para;</a></h2>
+<h2 id="8-repaso-relaciones-n-a-m-con-y-sin-atributos-de-relacion">8. Repaso: relaciones N a M, con y sin atributos de relación<a class="headerlink" href="#8-repaso-relaciones-n-a-m-con-y-sin-atributos-de-relacion" title="Permanent link">&para;</a></h2>
+<p>Ya viste en la UP5 las dos formas de modelar una relación muchos a muchos con JPA. Antes de enfrentarte a la Práctica 9 (y recordando la Práctica 8), conviene tener clara la diferencia:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Sin atributos de relación</th>
+<th>Con atributos de relación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿La tabla intermedia tiene columnas propias, además de las dos FK?</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿Necesita su propia clase <code>@Entity</code>?</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿Cómo se anota?</td>
+<td><code>@ManyToMany</code> + <code>@JoinTable</code> en una de las dos entidades</td>
+<td><code>@Embeddable</code> para la clave compuesta + <code>@EmbeddedId</code> + <code>@MapsId</code> en la entidad intermedia</td>
+</tr>
+<tr>
+<td>Ejemplo visto</td>
+<td><code>Profesor</code> – <code>Modulo</code> (UP5, Bloque 3)</td>
+<td><code>Alumno</code> – <code>Curso</code> vía <code>Inscripcion</code> (UP5, Bloque 4)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="81-sin-atributos-de-relacion">8.1. Sin atributos de relación<a class="headerlink" href="#81-sin-atributos-de-relacion" title="Permanent link">&para;</a></h3>
+<p>Recordando el ejemplo de la UP5 (Bloque 3): la tabla intermedia solo guarda las dos claves ajenas, así que no necesita ser una entidad — se mapea como una colección en cada lado de la relación, con <code>@JoinTable</code> en la clase propietaria y <code>mappedBy</code> en la otra:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1">// Clase propietaria</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nd">@ManyToMany</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nd">@JoinTable</span><span class="p">(</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;docencia&quot;</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="n">joinColumns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@JoinColumn</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;idDocProfesor&quot;</span><span class="p">),</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="n">inverseJoinColumns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@JoinColumn</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;idDocModulo&quot;</span><span class="p">))</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="kd">private</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">Modulo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">losModulos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashSet</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="c1">// Clase no propietaria</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="nd">@ManyToMany</span><span class="p">(</span><span class="n">mappedBy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;losModulos&quot;</span><span class="p">)</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="kd">private</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">Profesor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">losProfesores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashSet</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span></code></pre></div>
+<p>En la Práctica 8 ya usaste este patrón para <code>character_affiliations</code> y <code>character_films</code>: ninguna de las dos tiene columnas propias más allá de las dos FK, así que se mapean igual.</p>
+<h3 id="82-con-atributos-de-relacion">8.2. Con atributos de relación<a class="headerlink" href="#82-con-atributos-de-relacion" title="Permanent link">&para;</a></h3>
+<p>Cuando la tabla intermedia <strong>sí tiene columnas propias</strong> (como <code>fecha</code> y <code>apto</code> en <code>Inscripcion</code>, o <code>piso_recogido</code> y <code>orden</code> en <code>objeto_recogido</code>), esas columnas no caben en un simple <code>@JoinTable</code> — necesitas una clase <code>@Entity</code> para la tabla intermedia, con una <strong>clave primaria compuesta</strong>:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nd">@Embeddable</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ClaveCompuestaInscripcion</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Long</span><span class="w"> </span><span class="n">idCurso</span><span class="p">;</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Long</span><span class="w"> </span><span class="n">idAlumno</span><span class="p">;</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">}</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nd">@Entity</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="nd">@Table</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;inscripcion&quot;</span><span class="p">)</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Inscripcion</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="nd">@EmbeddedId</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">ClaveCompuestaInscripcion</span><span class="w"> </span><span class="n">idInscripcion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ClaveCompuestaInscripcion</span><span class="p">();</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="nd">@ManyToOne</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">    </span><span class="nd">@MapsId</span><span class="p">(</span><span class="s">&quot;idCurso&quot;</span><span class="p">)</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">    </span><span class="nd">@JoinColumn</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;idCurso&quot;</span><span class="p">)</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Curso</span><span class="w"> </span><span class="n">curso</span><span class="p">;</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="w">    </span><span class="nd">@ManyToOne</span>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="w">    </span><span class="nd">@MapsId</span><span class="p">(</span><span class="s">&quot;idAlumno&quot;</span><span class="p">)</span>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="w">    </span><span class="nd">@JoinColumn</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;idAlumno&quot;</span><span class="p">)</span>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Alumno</span><span class="w"> </span><span class="n">alumno</span><span class="p">;</span>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a><span class="w">    </span><span class="nd">@Column</span>
+</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">apto</span><span class="p">;</span>
+</span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Es exactamente el patrón que necesitas para <code>objeto_recogido</code> en la Práctica 9 (con los nombres concretos de esa práctica ya detallados allí).</p>
+<div class="admonition tip">
+<p class="admonition-title">La pregunta que decide cuál usar</p>
+<p>Antes de modelar cualquier relación N:M, mira la tabla intermedia del esquema: <strong>¿tiene alguna columna que no sea una de las dos claves ajenas?</strong> Si la respuesta es sí, necesitas la versión con <code>@Embeddable</code>/<code>@EmbeddedId</code>. Si es no, un simple <code>@ManyToMany</code> + <code>@JoinTable</code> es más que suficiente — crear una entidad de más solo añade complejidad innecesaria.</p>
+</div>
+<h2 id="9-ejercicios-propuestos">9. Ejercicios propuestos<a class="headerlink" href="#9-ejercicios-propuestos" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Añade a <code>CursoRepositorio</code> un método <code>buscarPorNombreParcial(String texto)</code> usando <code>LIKE</code>, que devuelva todos los cursos cuyo nombre contenga el texto recibido (no solo que empiece por él).</li>
 <li>Añade a <code>InscripcionRepositorio</code> un método <code>buscarPorCursoYNotaMinima(String nombreCurso, double notaMinima)</code> que combine un filtro por relación (<code>i.curso.nombre</code>) con un filtro numérico (<code>i.calificacion &gt;=</code>).</li>
@@ -2131,7 +2321,7 @@
 <li>(Ampliación) Reescribe el ejercicio 1 usando la Criteria API, y compara la legibilidad con la versión JPQL.</li>
 </ol>
 <hr />
-<p>➡️ <strong>Práctica de esta unidad:</strong> <a href="../../practicas/practica-up6-1/">Práctica 8</a></p>
+<p>➡️ <strong>Prácticas de esta unidad:</strong> <a href="../../practicas/practica-up6-1/">Práctica 8</a> · <a href="../../practicas/practica-up6-2/">Práctica 9</a></p>
 
 
 

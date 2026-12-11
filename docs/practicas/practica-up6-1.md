@@ -25,6 +25,20 @@ El Departamento de Informática de la Galaxia Imperial necesita reconstruir y ex
         Dos de las tablas (`character_affiliations` y `character_films`) son tablas intermedias **sin columnas propias**: no necesitas crear una entidad para cada una, puedes mapearlas directamente como una relación `@ManyToMany` con `@JoinTable`. Además, recuerda que cualquier relación que pueda formar un ciclo entre entidades (por ejemplo, si decides mapear la relación inversa de `Planet` hacia `Character`) debe excluirse de `toString()`, `equals()` y `hashCode()` para evitar bucles infinitos — tal como vimos en la UP5 y en la UP6.
 
 2. Renombra el fichero descargado a `import.sql` y colócalo en `src/main/resources/`. Con `ddl-auto=create`, Hibernate lo detecta automáticamente y lo ejecuta justo después de crear las tablas: así, al arrancar la aplicación, tendrás tanto el esquema como los datos de ejemplo cargados, sin ejecutar nada a mano (igual que hicimos en la Práctica 6).
+
+    !!! warning "Necesario para que Hibernate lea `import.sql` correctamente"
+        El `import.sql` que descargas tiene `INSERT` repartidos en **varias líneas** (por legibilidad). Por defecto, Hibernate asume que cada sentencia del fichero ocupa **una sola línea**, así que con un `INSERT` multilínea fallará al importarlo (o lo cortará a mitad). Para que lo lea bien, añade esta línea a tu `application.properties`:
+
+        ```properties
+        spring.jpa.properties.hibernate.hbm2ddl.import_files_sql_extractor=org.hibernate.tool.schema.internal.script.MultiLineSqlScriptExtractor
+        ```
+
+        Por partes, qué hace cada trozo:
+
+        - **`spring.jpa.properties.*`**: es el prefijo que usa Spring Boot para "reenviar" la propiedad tal cual a la configuración nativa de Hibernate, sin pasar por ninguna propiedad propia de Spring Boot — todo lo que pongas después de ese prefijo es una clave de Hibernate, no de Spring.
+        - **`hibernate.hbm2ddl.import_files_sql_extractor`**: es la propiedad concreta de Hibernate que decide **cómo se trocean en sentencias** los ficheros que importa tras generar el esquema (el subsistema `hbm2ddl` es el que crea las tablas a partir de tus entidades y el que, justo después, ejecuta `import.sql`).
+        - **`MultiLineSqlScriptExtractor`**: es la clase que hace ese troceado. Por defecto Hibernate usa `SingleLineSqlScriptExtractor`, que corta cada sentencia por salto de línea (de ahí el fallo con tus `INSERT` multilínea). `MultiLineSqlScriptExtractor` en cambio lee el fichero entero y corta cada sentencia por el `;` que la cierra, sin importar en cuántas líneas esté repartida.
+
 3. Crea el **repositorio** (o repositorios) necesarios, usando `EntityManager` y JPQL (tal como hemos visto en el Bloque 1 y el Bloque 2 de esta unidad), con un método por cada una de las siguientes consultas.
 4. Comprueba el resultado de cada consulta mostrándolo por consola, en texto plano, desde un `CommandLineRunner`.
 

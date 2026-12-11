@@ -118,6 +118,7 @@ nav:
       - Bloque 1. EntityManager, repositorio y operaciones CRUD: up6/bloque-1.md
       - Bloque 2. Consultas con JPQL y relaciones entre objetos: up6/bloque-2.md
       - Práctica 8: practicas/practica-up6-1.md
+      - Práctica 9: practicas/practica-up6-2.md
 
   - UP7 · Creación de una API REST con Spring Boot:
       - Teoría: up7/section-1.md
